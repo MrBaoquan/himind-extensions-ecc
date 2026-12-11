@@ -243,9 +243,11 @@ func agentHomes() []string {
 	}
 	add(os.Getenv("HIMIND_AGENT_HOME"))
 	if dataRoot := strings.TrimSpace(os.Getenv("HIMIND_PLUGIN_DATA_ROOT")); dataRoot != "" {
-		// 插件进程拿到的是 <agent_home>/plugin-data，上一层就是 profile 根。
-		// 宿主改了布局，这个候选自然落空，不影响别的来源。
-		add(filepath.Dir(filepath.Clean(dataRoot)))
+		pluginRoot := filepath.Clean(dataRoot)
+		managedRoot := filepath.Dir(pluginRoot)
+		if strings.EqualFold(filepath.Base(managedRoot), "extension-data") {
+			add(filepath.Dir(managedRoot))
+		}
 	}
 	base := filepath.Join(localAppDataBase(), "HiMindAgent")
 	switch profile := strings.TrimSpace(os.Getenv("HIMIND_AGENT_PROFILE")); profile {

@@ -9,4 +9,17 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Generated client projections and local acceptance artifacts.
+skills/*/.agents/
+skills/*/.claude/
+skills/*/.cline/
+skills/*/.codebuddy/
+skills/*/.gemini/
+skills/*/.github/
+skills/*/.himind/
+skills/*/.kiro/
+skills/*/.opencode/
+skills/*/.workbuddy/
+/.himind/acceptance/
+
 # 注意：plugins/ 下的 *.exe 是入库制品，故意不忽略。

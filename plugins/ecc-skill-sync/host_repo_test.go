@@ -147,6 +147,22 @@ func TestRepoHintPrefersTheSourceThisPluginCameFrom(t *testing.T) {
 	}
 }
 
+func TestAgentHomesResolvesManagedPluginDataRoot(t *testing.T) {
+	root := t.TempDir()
+	pluginRoot := filepath.Join(root, "extension-data", ownPluginID)
+	t.Setenv("HIMIND_AGENT_HOME", "")
+	t.Setenv("HIMIND_PLUGIN_DATA_ROOT", pluginRoot)
+	t.Setenv("LOCALAPPDATA", t.TempDir())
+	t.Setenv("HIMIND_AGENT_PROFILE", "separate-profile")
+
+	for _, home := range agentHomes() {
+		if strings.EqualFold(home, root) {
+			return
+		}
+	}
+	t.Fatalf("managed plugin data root did not identify Agent home %q", root)
+}
+
 // 安装记录读不到时仍要能推断：仓库清单里写着本插件，这条事实比「名字像 ecc」硬。
 func TestRepoHintSurvivesAMissingInstallRecord(t *testing.T) {
 	host := newFakeHost(t)
